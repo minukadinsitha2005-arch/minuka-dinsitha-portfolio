@@ -73,17 +73,26 @@ export interface Project {
   readonly id: string;
   readonly slug: string;
   readonly title: string;
-  readonly summary: string;
-  readonly category: "cybersecurity" | "development" | "other";
-  readonly status: "in-progress" | "completed" | "archived";
+  readonly description: string;
+  readonly category: string;
+  readonly type: "Academic Group Project" | "Personal Project";
+  readonly year: number;
+  readonly status?: "in-progress" | "completed" | "archived";
   readonly technologies: readonly string[];
-  readonly role?: string;
-  readonly coverImage?: ContentImage;
+  readonly thumbnail?: ContentImage;
+  readonly screenshots?: readonly ContentImage[];
+  readonly problem?: string;
+  readonly solution?: string;
+  readonly contribution?: string;
+  readonly architecture?: readonly string[];
+  readonly challenges?: readonly string[];
+  readonly results?: readonly string[];
+  readonly resultsContext?: string;
+  /** Kept distinct when the supplied summary and repository evaluation differ. */
+  readonly repositoryResults?: readonly string[];
   readonly body?: readonly ContentBlock[];
-  readonly repositoryUrl?: WebUrl;
-  readonly demoUrl?: WebUrl;
-  /** Include only supplied, verified results; no inferred metrics. */
-  readonly outcomes?: readonly string[];
+  readonly githubUrl?: WebUrl;
+  readonly liveDemoUrl?: WebUrl;
   readonly featured?: boolean;
   readonly seo?: SeoContent;
 }
@@ -107,14 +116,24 @@ export interface EducationEntry {
   readonly endedOn?: ContentDate;
 }
 
+export type AchievementCategory =
+  | "Academic"
+  | "Cybersecurity"
+  | "Artificial Intelligence"
+  | "Competitions"
+  | "Teaching"
+  | "Leadership"
+  | "Personal";
+
+/** Verified public achievements; dates and evidence remain optional. */
 export interface Achievement {
   readonly id: string;
   readonly title: string;
-  readonly summary: string;
-  readonly category: "academic" | "certification" | "competition" | "other";
-  readonly issuer?: string;
-  readonly awardedOn?: ContentDate;
-  readonly evidenceUrl?: WebUrl;
+  readonly slug: string;
+  readonly description: string;
+  readonly category: AchievementCategory;
+  readonly date?: ContentDate;
+  readonly verificationUrl?: WebUrl;
   readonly image?: ContentImage;
   readonly body?: readonly ContentBlock[];
   readonly featured?: boolean;
@@ -123,30 +142,39 @@ export interface Achievement {
 /** Approved public quotes only. Keep private consent records elsewhere. */
 export interface Testimonial {
   readonly id: string;
-  readonly quote: string;
+  /** Approved public attribution; an anonymous label is acceptable with consent. */
+  readonly name: string;
+  readonly role?: string;
+  readonly testimonial: string;
+  readonly date?: ContentDate;
+  readonly image?: ContentImage;
+  readonly displayOrder?: number;
+  readonly published: boolean;
   readonly context: ContentArea;
-  readonly author: {
-    readonly displayName: string;
-    readonly role?: string;
-  };
   /** A publication requirement, not proof of consent or a runtime safeguard. */
-  readonly publicationConsent: "granted";
-  readonly featured?: boolean;
+  readonly publicationConsent?: "granted";
+  /** Separate, explicit approval is required before rendering a photograph. */
+  readonly imagePublicationConsent?: "granted";
 }
 
 export interface EntrepreneurshipInitiative {
   readonly id: string;
+  readonly slug: string;
   readonly name: string;
-  readonly summary: string;
-  readonly stage: "idea" | "exploring" | "in-progress" | "launched";
-  readonly role?: string;
+  readonly description: string;
+  readonly myRole?: string;
+  readonly category?: string;
+  readonly startYear?: number;
+  readonly status?: "idea" | "exploring" | "in-progress" | "launched";
+  readonly technologies?: readonly string[];
+  readonly images?: readonly ContentImage[];
+  readonly websiteUrl?: WebUrl;
   readonly body?: readonly ContentBlock[];
-  readonly image?: ContentImage;
-  readonly links?: readonly ContentLink[];
   readonly featured?: boolean;
 }
 
 export interface EntrepreneurshipContent {
+  readonly heading: string;
   readonly introduction: string;
   readonly initiatives: readonly EntrepreneurshipInitiative[];
   readonly seo?: SeoContent;

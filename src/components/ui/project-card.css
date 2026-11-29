@@ -1,0 +1,24 @@
+.project-card { min-width: 0; height: 100%; }
+.project-card .project-card-surface { display: flex; height: 100%; flex-direction: column; gap: 1.25rem; transition: border-color 220ms ease, transform 220ms var(--ease-editorial); }
+.project-card .homepage-project-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.project-card .project-card-year, .project-card .project-card-type { color: var(--muted-strong); font-size: 0.75rem; line-height: 1.7; }
+.project-card .project-card-type { margin-bottom: -0.5rem; }
+.project-card h3 { overflow-wrap: anywhere; }
+.project-card .homepage-project-summary { color: var(--muted-strong); line-height: 1.85; }
+.project-card .homepage-project-technologies { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.project-card .project-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 0.5rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.project-links .editorial-button { max-width: 100%; }
+.project-links .editorial-button svg { flex-shrink: 0; }
+.project-thumbnail { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--secondary); }
+.project-thumbnail .project-thumbnail-image { object-fit: contain; padding: 0.75rem; transition: transform 350ms var(--ease-editorial); }
+.project-thumbnail .project-thumbnail-placeholder { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; color: var(--muted-strong); text-align: center; }
+.project-thumbnail .project-thumbnail-placeholder svg { color: var(--muted-strong); }
+.project-thumbnail .project-thumbnail-placeholder span { max-width: 20ch; font-size: 0.75rem; line-height: 1.7; }
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-card-surface { transform: translateY(-3px); border-color: var(--accent-strong); }
+  .project-card:hover .project-thumbnail-image { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card .project-card-surface, .project-card .project-thumbnail-image { transform: none !important; transition: none !important; }
+}

@@ -1,5 +1,25 @@
 # Content checklist
 
+## Phase 11 Contact
+
+- [x] Use the approved heading, introduction and six exact contact destinations: Email, WhatsApp, LinkedIn, GitHub, Instagram and Facebook.
+- [x] Explicit approval permits `071 310 8990` / `94713108990` on Contact only, alongside the separate Mathematics enquiry. The shared profile, layout, metadata and Tutor implementation remain unchanged.
+- [x] Add required Name/Email/Subject/Message validation, email format checks, labelled errors, keyboard focus, loading/error states and an encoded mailto fallback. No email service is configured or installed; never display fake delivery success.
+- [x] Preserve the supplied class-enquiry text and paragraph breaks in the encoded WhatsApp link.
+- [ ] Verify the external Instagram/social accounts' availability/ownership manually; exact supplied destinations are implemented, without logging into those services or sending messages.
+- [ ] Visitors need a configured email application/protocol handler for mailto. A future delivery service requires separate approval; it is not required for Phase 11.
+
+## Phase 10 Sanity activation
+
+- [x] Prepare embedded Studio, seven schemas, published-only typed queries, normalization, cache/revalidation endpoint, safe draft import and admin documentation in `SANITY_CMS.md`.
+- [x] Preserve the four existing project records, verified GitHub links, local content/assets, public design and tutor contact boundaries.
+- [ ] User: create a Sanity project and `production` dataset; configure real project ID, dataset visibility and Studio CORS origin.
+- [ ] User: configure `.env.local`; keep `SANITY_CONTENT_SOURCE=local` until migration is verified. Use a server-only Viewer token only for a private dataset.
+- [ ] Import existing projects/skills as drafts, review and explicitly publish them in Studio. Run `npm run cms:verify` before switching to Sanity.
+- [ ] Verify real Studio login, draft isolation, publication, updates, removal and newly created project routes against the configured dataset.
+- [ ] Configure a signed webhook when a reachable server origin is available; deployment remains deferred.
+- [ ] Supply real approved certifications/achievements/testimonials/ventures/experience. Empty collections remain intentional; no fabricated records are seeded.
+
 Confirmed facts are in `PROJECT_BRIEF.md` and `src/content/profile.ts`. Unchecked entries are missing or require confirmation; they are not claims about Minuka. Never generate substitute achievements, testimonials, certifications, employment, project results, or student outcomes.
 
 ## Phase 04 homepage
@@ -7,57 +27,92 @@ Confirmed facts are in `PROJECT_BRIEF.md` and `src/content/profile.ts`. Unchecke
 - [x] Reuse the two existing career cards with the supplied descriptions and Explore IT Journey / Explore Tutoring actions.
 - [x] Add a fact-based About preview, Contact CTA, and current Cybersecurity undergraduate education entry.
 - [x] Add a structured local project collection and an explicit empty state; show at most three entries marked `featured: true` when real content is provided.
-- [ ] Supply real featured project records for `src/content/projects.ts`: title, summary, category, status, technologies, and approved repository/demo links or images where available. No project records are currently published.
-- [ ] Supply institution, exact programme, study dates, and any earlier educational milestones for the Education preview. No institution, dates, or completed qualifications are inferred.
+- [x] Phase 07 supplies four real project records and selects three for the existing homepage Featured Projects grid. Status, media and links remain optional where unverified.
+- [ ] In a later homepage update, apply the education facts supplied for Phase 05 About. The existing homepage preview remains unchanged in this phase; do not infer start dates or a fuller formal degree title.
 - [x] Verify the refined homepage in Chrome at 1920, 1440, 1024, 768, 390, and 320px in both themes, including screenshots, overflow, portrait/name geometry, navigation, theme persistence/system preference, keyboard interactions, reduced motion, and no-JavaScript fallbacks. See HERO.md for scope and browser-coverage limits.
 
 ## Before visual implementation
 
 - [x] Professional portrait supplied and explicitly selected for the Phase 03 hero: `public/images/minuka-portrait.png`, 3024 × 4032 transparent cutout. Preserve the file and the person's proportions. Descriptive alt text is based on the supplied image.
 - [x] Approved hero introduction, identity, tagline, description, and button labels supplied in Phase 03; recorded in `src/content/home-hero.ts`.
-- [ ] Approved longer biography.
-- [ ] Exact degree title, institution, study dates/current year, and any education details selected for public display. Current specialization is already confirmed as **Cybersecurity**.
-- [ ] Verified skills and tools, with examples where possible. Do not infer proficiency or years of experience from the professional identity.
+- [x] Phase 05 About introduction supplied and stored in `src/content/about.ts`.
+- [x] Phase 05 public education supplied: SLIIT, Information Technology Undergraduate, Cybersecurity, expected graduation 2029; Bandaranayake College, Gampaha, GCE Advanced Level, Physical Science Stream, 2024; GCE Ordinary Level, 2021. Homepage education is unchanged; start dates and a fuller formal degree title remain unprovided.
+- [x] Extract the résumé's programming languages, web technologies, backend/data tools, ML libraries, development tools, operating systems, and AI-assisted automation skills. No proficiency ratings or years of experience are inferred.
 - [ ] Confirm LinkedIn, GitHub, and Facebook destinations assembled from the supplied identifiers.
 - [ ] Confirm preferred opportunity types and availability wording before adding recruitment calls to action.
 
+## Phase 05 About
+
+- [x] Use the supplied introduction and education, including résumé subject results. Add the résumé's Organization and Management to the six previously supplied soft skills.
+- [x] Include the user-supplied British Council English qualifications KET, PET, and FCE without adding grades, dates, or credential URLs.
+- [x] Read `private/resume.pdf` and replace the technical-skill empty state with source-backed groups. Keep Cybersecurity Undergraduate as the identity despite the older AI specialization in the résumé body. The app does not import or serve the PDF.
+- [x] Add four résumé projects to About only, distinguishing academic group projects from the ongoing Pandamalk personal project. Preserve the homepage and shared project collection.
+- [x] Add current part-time private tutoring in English and Mathematics for Grades 6–11, with Sinhala-medium and English-medium explanations. No other employment is listed; do not invent an employer or start date.
+- [x] Exclude personal phone numbers and all referee details from public data, metadata, HTML and client output. Ignore `/private/` in Git; do not create a résumé download.
+- [ ] Optional qualification dates, grades, and public evidence links, if selected for publication. Never publish private certificates or CV reference contacts.
+
+## Phase 06 IT Industry
+
+- [x] Use the approved Cybersecurity Undergraduate identity, supporting areas and exact seven technical-skill groups.
+- [x] Preview the four résumé-backed academic/personal projects and retain their collaborative/ongoing descriptions. All preview cards link to `/projects` as requested.
+- [x] Phase 07 implements the project gallery/detail routes. IT cards now link to the corresponding detail pages.
+- [ ] Supply verified employment/internship records before populating `industryExperience`. Do not present academic projects as employment.
+- [x] IT section 05 is technical-only: remove KET/PET/FCE from IT while retaining them on About. Keep `src/content/certifications.ts` empty until genuine completed credentials are supplied; planned Cisco, cybersecurity, AI, networking and cloud learning must not appear as held certificates.
+- [x] Support each future credential's name, issuer, category, completion date, optional credential ID, verification URL, image and description using a reusable section/card. No CMS is configured or installed.
+- [x] Update only the middle Career Interests card to AI Developer with the approved description and BrainCircuit icon. Cybersecurity and Technology Innovation are unchanged.
+- [ ] Supply a separate current, redacted CV explicitly approved for publication before enabling Download CV. `careerDownloads.cv` stays null; never link `private/resume.pdf`.
+
 ## Projects — later managed through Sanity
 
-- [ ] Real project names and unique URL slugs.
-- [ ] Approved summaries, project category/status, personal role and contribution, and technologies actually used.
+- [x] Phase 07 publishes four typed records, a responsive gallery, individual routes, conditional GitHub buttons and back links. See `PROJECTS.md` for sources and editing instructions.
+- [x] Inspect all three supplied repositories and retain collaborative attribution, particularly Stock Master's repository under dinilkojitha.
+- [x] Keep the supplied hotel summary metrics distinct from the saved repository evaluation, following the user's explicit choice. No reason for their difference has been inferred.
+- [ ] Supply actual application screenshots for Stock Master, Pandamalk and Real Estate Agent Finder. Minimal placeholders are used; the hotel gallery contains real source evaluation figures.
+- [ ] Supply Pandamalk's confirmed technology stack, GitHub/demo URLs, architecture and any selected personal contribution details. No founder or business-traction claim is made.
+- [ ] Confirm an individual contribution for Real Estate Agent Finder before adding that field. Stock Master remains limited to verified inventory CRUD; repository architecture is collaborative.
+- [ ] Supply supported challenges/results for projects other than the hotel model, and any public demos. Unknown optional fields are omitted.
+
+- [x] Four project names and summaries extracted into About content. Phase 07 adds shared-collection slugs and three supplied repository links; completion status remains omitted where unprovided.
+- [x] Extract supplied project contributions and technologies. Retain collaborative attribution; no Pandamalk technology stack was supplied, so none is inferred.
 - [ ] Case-study content: problem, approach, implementation, limitations, and lessons where supplied.
 - [ ] Screenshots/images, publication rights, descriptive alt text, and original dimensions.
-- [ ] Public repository/demo links, if available; confirm no secrets or private material are exposed.
-- [ ] Evidence for any result or metric. Omit outcomes when unsupported.
-- [ ] Select featured projects and their order. If none are ready, use an honest empty state.
+- [x] Inspect and link the three supplied public repositories. No private source files or documents are copied into public assets; demo links and Pandamalk's repository remain unprovided.
+- [x] Preserve the supplied hotel metrics as a separate project summary and present the saved repository evaluation in its own labelled context. No model run was independently reproduced.
+- [x] Select hotel prediction, Stock Master and Real Estate Agent Finder as the three homepage featured projects, in that order.
 
 ## Mathematics Tutor
 
-- [x] Redesign copy confirms English Medium Mathematics tutoring for Grades 6–11. Other lesson details below remain to be supplied.
+- [x] Phase 08 confirms English Medium Mathematics for Grades 6–11 (O/L) and two years of teaching experience.
 
-- [ ] Subjects/topics, grades or exam levels, curriculum/exam board, and teaching languages.
-- [ ] Online/in-person formats and public service area, without a private address.
-- [ ] Approved teaching approach and relevant verified qualifications/experience, if supplied.
-- [ ] Availability, lesson duration, individual/group formats, and fees only if intended for public display.
-- [ ] **WhatsApp number has not been supplied.** Obtain the exact number with country code and approved tutor enquiry message. Use it only for tutor contact functionality.
-- [ ] Decide whether to offer email alongside the tutor WhatsApp action. Omit WhatsApp entirely until the real number is supplied.
-- [ ] Any student feedback/results require evidence, permission, and suitable public attribution; avoid unnecessary student identities or personal data.
+- [x] Résumé confirms English and Mathematics for Grades 6–11 and Sinhala-medium/English-medium learning environments. Curriculum, exam board and topic details remain pending.
+- [x] Online and physical lessons, with individual and group class options, explicitly supplied for Phase 08.
+- [x] Teaching approach: conceptual understanding, clear explanations, problem-solving, guided practice and individual learning needs.
+- [x] Tutor-only WhatsApp destination and exact enquiry message explicitly approved in Phase 08. Keep the number solely in `src/content/tutor.ts`; generate encoded, secure new-tab contact links. Do not reuse it in general contact, shared layout, metadata or social sharing.
+- [x] Implement the complete `/tutor` page and reusable achievement/testimonial sections. Both collections remain empty and their sections are omitted until genuine approved content is supplied. Do not add Teaching Materials.
+- [ ] Public physical-class service area, without a private address.
+- [ ] Availability, lesson duration and fees only if intended for public display.
+- [ ] Any additional verified teaching qualifications or achievements selected for publication.
+- [ ] Genuine student/parent feedback and results require evidence, permission and approved public attribution; keep consent records and private identities outside public modules.
 
 ## Achievements and certifications — later managed through Sanity
 
+- [x] Phase 09 implements `/achievements`, seven requested categories, a reusable AchievementCard and minimal empty state. Canonical source: `src/content/achievements.ts`; Tutor milestones derive from its Teaching category. No existing qualifications are automatically republished as achievement records.
+- [x] Keep the existing IT technical-certification contract, source, card and section unchanged. Cisco can be an issuer; Networking, Cybersecurity, Artificial Intelligence, Cloud Computing and other technical categories remain supported without claiming completion. KET/PET/FCE remain on About only.
 - [ ] Verified titles, categories, issuer/organizer, dates at the precision actually known, and approved descriptions.
 - [ ] Evidence or credential URLs and approved images, if available. Review certificates for private IDs/contacts before publication.
 - [ ] Select featured items. If none are supplied, do not invent awards or certifications.
 
 ## Testimonials — later managed through Sanity
 
+- [x] Phase 09 uses one collection in `src/content/testimonials.ts`, a reusable TestimonialCard and the existing Tutor section. Render only approved, published Tutor quotes, ordered by displayOrder. Hide the empty section and omit photographs without separate image permission.
 - [ ] Exact approved quote, context (IT/tutoring/entrepreneurship), display name, and optional public role.
 - [ ] Explicit permission for publication and attribution; record evidence privately, outside public content modules and page props.
 - [ ] Review for student privacy and unnecessary identity details. Omit the section if no approved quotes exist.
 
 ## Entrepreneurship — later managed through Sanity
 
-- [ ] Approved statement of entrepreneurial interests/aspirations.
+- [x] Phase 09 approves “IDEAS INTO IMPACT.” and “Exploring entrepreneurship, technology, and opportunities to build meaningful solutions.”
+- [x] Implement `/entrepreneurship`, reusable VentureCard, optional venture details and minimal empty state from `src/content/ventures.ts`. No projects, including Pandamalk, are automatically promoted into ventures or founder claims.
 - [ ] Actual initiative names, summaries, verified involvement, and public links, if any.
 - [ ] Accurate stage for each initiative: idea, exploring, in progress, or launched. Do not imply a registered business, customers, revenue, employment, or traction without supplied evidence.
 - [ ] Approved media and any supporting detail. An aspirations-only page is acceptable when no initiative is ready.

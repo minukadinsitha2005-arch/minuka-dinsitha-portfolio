@@ -6,7 +6,7 @@ import { ContentContainer } from "@/components/ui/content-container";
 import { ProjectCard } from "@/components/ui/project-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { education, homepage } from "@/content/homepage";
-import { getFeaturedProjects } from "@/content/projects";
+import { getFeaturedProjects } from "@/lib/content/portfolio";
 import "./homepage-previews.css";
 
 export function AboutPreview() {
@@ -29,8 +29,8 @@ export function AboutPreview() {
   );
 }
 
-export function FeaturedProjectsPreview() {
-  const featuredProjects = getFeaturedProjects();
+export async function FeaturedProjectsPreview() {
+  const featuredProjects = await getFeaturedProjects();
 
   return (
     <section aria-labelledby="home-projects-heading" className="homepage-preview homepage-work">

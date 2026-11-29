@@ -1,55 +1,33 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { SecondaryButton } from "@/components/ui/button";
+import { ProjectLinks } from "@/components/ui/project-links";
+import { ProjectThumbnail } from "@/components/ui/project-thumbnail";
 import type { Project } from "@/types/content";
-
-const categories: Record<Project["category"], string> = {
-  cybersecurity: "Cybersecurity",
-  development: "Development",
-  other: "Project",
-};
-
-const statuses: Record<Project["status"], string> = {
-  "in-progress": "In progress",
-  completed: "Completed",
-  archived: "Archived",
-};
+import "./project-card.css";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const destination = project.repositoryUrl ?? project.demoUrl;
-
   return (
-    <article className="homepage-project">
-      <Card className="homepage-project-card">
-        {project.coverImage && (
-          <Image
-            src={project.coverImage.src}
-            alt={project.coverImage.alt}
-            width={project.coverImage.width}
-            height={project.coverImage.height}
-            sizes="(min-width: 1440px) 422px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-            unoptimized={project.coverImage.src.startsWith("https://")}
-            className="homepage-project-image"
-          />
-        )}
+    <article className="homepage-project project-card">
+      <Card className="homepage-project-card project-card-surface">
+        <ProjectThumbnail project={project} />
         <div className="homepage-project-meta">
-          <span className="eyebrow">{categories[project.category]}</span>
-          <Badge tone="soft">{statuses[project.status]}</Badge>
+          <Badge tone="soft">{project.category}</Badge>
+          <p className="project-card-year"><time dateTime={String(project.year)}>{project.year}</time>{project.status === "in-progress" && " · Ongoing"}</p>
         </div>
+        <p className="project-card-type">{project.type}</p>
         <h3 className="text-heading-md">{project.title}</h3>
-        <p className="homepage-project-summary">{project.summary}</p>
+        <p className="homepage-project-summary">{project.description}</p>
         {project.technologies.length > 0 && (
           <ul aria-label="Technologies" className="homepage-project-technologies">
             {project.technologies.map((technology) => <li key={technology}><Badge>{technology}</Badge></li>)}
           </ul>
         )}
-        {destination && (
-          <a href={destination} className="homepage-text-link" aria-label={`${project.repositoryUrl ? "View repository" : "View live project"}: ${project.title}`}>
-            {project.repositoryUrl ? "View repository" : "View live project"}
-            <ArrowUpRight aria-hidden="true" size={18} />
-          </a>
-        )}
+        <div className="project-card-actions">
+          <SecondaryButton href={`/projects/${project.slug}`}>View Details<ArrowUpRight aria-hidden="true" size={18} /><span className="sr-only">: {project.title}</span></SecondaryButton>
+          <ProjectLinks project={project} />
+        </div>
       </Card>
     </article>
   );
