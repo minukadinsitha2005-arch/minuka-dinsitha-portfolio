@@ -145,23 +145,21 @@
   }
   .nav-link:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--foreground); }
   .nav-link:is(:hover, :focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
-  .site-navbar { position: relative; z-index: 20; color: var(--foreground); background: transparent; border-bottom: 1px solid var(--border); }
-  .navbar-inner { display: flex; justify-content: space-between; align-items: center; gap: clamp(1rem, 2vw, 2rem); min-height: var(--header-height); }
+  .site-navbar { position: relative; z-index: 20; height: 5rem; color: var(--foreground); background: transparent; border-bottom: 1px solid var(--border); }
+  .navbar-inner { display: flex; justify-content: space-between; align-items: center; gap: clamp(1rem, 2vw, 2rem); height: 100%; }
   .navbar-signature {
     display: inline-flex;
-    min-height: 3rem;
+    flex: 0 0 auto;
+    width: 180px;
+    height: 48px;
     align-items: center;
     justify-self: start;
-    color: var(--foreground);
-    font-size: clamp(2rem, 2.5vw, 2.375rem);
-    font-weight: 400;
-    font-synthesis: none;
-    line-height: 1.2;
-    letter-spacing: normal;
-    white-space: nowrap;
     text-decoration: none;
   }
-  .desktop-navigation { display: flex; }
+  .navbar-signature-image { display: block; width: 100%; height: 100%; max-height: 48px; object-fit: contain; }
+  .desktop-navigation { display: flex; flex: 0 0 auto; margin-left: auto; }
+  .site-navbar .nav-link { white-space: nowrap; }
+  .site-navbar .desktop-navigation li { flex: 0 0 auto; }
   .navbar-actions { display: none; align-items: center; justify-content: flex-end; }
   .mobile-menu > summary { list-style: none; }
   .mobile-menu > summary::-webkit-details-marker { display: none; }
@@ -182,13 +180,18 @@
 
 @media (max-width: 63.99rem) {
   :root { --header-height: 5rem; }
+  .site-navbar { height: 4.5rem; }
   .navbar-inner { gap: 0.5rem; }
-  .navbar-signature { font-size: clamp(1.75rem, 8vw, 2rem); }
+  .navbar-signature { width: 160px; }
   .desktop-navigation { display: none; }
   .navbar-actions { display: flex; }
 }
 @media (max-width: 23.99rem) {
   :root { --text-heading-xl: clamp(2.125rem, 11.25vw, 2.75rem); }
+}
+
+@media (max-width: 39.99rem) {
+  .navbar-signature { width: 140px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

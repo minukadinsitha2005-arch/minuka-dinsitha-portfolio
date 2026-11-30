@@ -72,17 +72,23 @@
 }
 
 .hero-heading-mask {
-  --hero-name-size: clamp(3rem, 6vw, 6.5rem);
+  --hero-name-size: clamp(3.54rem, 7.08vw, 7.67rem);
   position: relative;
   z-index: 2;
   width: 100%;
   margin-top: clamp(1rem, 2.2svh, 1.75rem);
   padding: 0.12em 0.29em 0.14em;
   font-size: var(--hero-name-size);
+  line-height: 1.05;
   overflow: clip;
 }
 
 .hero-name {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+  vertical-align: top;
   margin: 0;
   font-family: var(--font-body), Arial, sans-serif;
   font-size: var(--hero-name-size);
@@ -93,6 +99,15 @@
   letter-spacing: -0.03em;
   word-spacing: normal;
   text-wrap: balance;
+}
+
+.hero-name::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0.02em;
+  height: 0.13em;
+  background: var(--accent);
+  content: "";
 }
 
 .hero-categories {
@@ -148,7 +163,7 @@
 }
 
 @media (max-width: 39.99rem) {
-  .hero-heading-mask { --hero-name-size: clamp(1.75rem, 7.5vw, 3rem); }
+  .hero-heading-mask { --hero-name-size: clamp(2.065rem, 8.85vw, 3.54rem); }
 
   .hero-categories {
     display: grid;
@@ -158,6 +173,10 @@
     letter-spacing: 0.1em;
   }
   .hero-categories li:nth-child(odd)::before { content: none; }
+}
+
+@media (max-width: 22rem) {
+  .hero-name { width: min-content; }
 }
 
 @media (prefers-reduced-motion: reduce) {
