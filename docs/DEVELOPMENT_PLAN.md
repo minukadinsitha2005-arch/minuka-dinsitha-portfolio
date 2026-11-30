@@ -1,5 +1,13 @@
 # Development plan
 
+## Four-project restoration — current scoped repair
+
+- Inspect the live Projects routes, preserved Phase 07 source, schema/query/client and actual published inventory. Distinguish verified public records from unavailable draft/release inventory and uninspected Vercel environment values.
+- Default configured Projects providers to deduplicated migration mode; keep explicit CMS-only cutover and all other page sources unchanged.
+- Prepare a projects-only read-only plan, guarded draft import and published verification. Reuse stable existing import identities, match slugs/legacy identities, preserve matching/editor-owned records and Test Project, and stop on duplicates/collisions.
+- Only after explicit approval: authenticated inventory review, approved-image upload and creation of missing project drafts. Publication and source cutover follow separate review. Never import the older broad seeder's 50 skills for this repair.
+- Verify original titles/descriptions/technologies/GitHub links/images and four detail routes locally; run lint, route types, TypeScript, tests and production build. No push, deployment or production write during preparation.
+
 ## Phase 14. GitHub and Vercel preparation — current
 
 - The user explicitly authorizes preparation and documentation, superseding prior phase stops without authorizing a Git push or deployment.

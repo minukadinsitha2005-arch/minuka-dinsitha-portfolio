@@ -1,5 +1,15 @@
 # Content checklist
 
+## Four-project restoration
+
+- [x] Confirm all four Phase 07 projects and images remain in local source; preserve content and slugs without fabrication.
+- [x] Reproduce hosted failure: live listing has only Test Project; four original detail paths return 404. Public dataset inventory has one published Test Project. Exact Vercel source override and private drafts remain unverified.
+- [x] Make migration the default when Sanity is configured, preserving originals and deduplicating by slug. Keep explicit `sanity` as the reviewed post-migration cutover.
+- [x] Prepare projects-only plan/import/verification commands. Preview proposes four drafts, no updates/deletes/publications and no changes to Test Project; authenticated preflight may reduce the create count or reveal conflicts.
+- [ ] Obtain explicit approval before any production asset upload or draft creation. Configure a temporary Editor token privately, rerun authenticated inventory, and review a changed plan before writing.
+- [ ] Review and explicitly publish the four projects in Studio, run `npm run cms:projects:verify`, then separately approve Projects-only CMS cutover/redeployment. Keep `SANITY_CONTENT_SOURCE=local`.
+- [ ] Retest the actual production listing and all four detail URLs after approved deployment/publication. Local success does not change the existing hosted release.
+
 ## Phase 14 deployment requirements
 
 - [x] Run the local public-visitor review: production build, lint, route types, non-incremental TypeScript, 29 regression tests, anonymous route checks, anonymous published Sanity read, representative Chrome Incognito layouts, Studio login gate on the existing development origin, and external Contact destination checks. Evidence and limits: `DEPLOYMENT.md#public-visitor-review-on-30-november-2026`.

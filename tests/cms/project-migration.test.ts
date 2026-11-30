@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { combineMigrationProjects } from "../../src/lib/content/project-migration";
+import { combineMigrationProjects, projectSource } from "../../src/lib/content/project-migration";
 import { projects } from "../../src/content/projects";
 import { normalizePortfolio } from "../../src/sanity/normalize";
 
@@ -8,6 +8,14 @@ const published = {
   _id: "fixture-published-project", title: "Published project fixture", slug: "published-project-fixture",
   description: "Synthetic migration regression check", category: "Testing", type: "Personal Project", year: 2026,
 };
+
+test("configuring Sanity without a source override preserves originals during migration", () => {
+  assert.equal(projectSource(true), "migration");
+  assert.equal(projectSource(false), "local");
+  assert.equal(projectSource(true, "sanity"), "sanity");
+  assert.equal(projectSource(true, "local"), "local");
+  assert.throws(() => projectSource(true, ""), /SANITY_PROJECTS_SOURCE/);
+});
 
 test("migration view includes the four unchanged originals and a published CMS project exactly once", () => {
   const normalized = normalizePortfolio({ projects: [published] }).projects;

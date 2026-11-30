@@ -2,7 +2,69 @@
 
 The portfolio keeps its existing design and local content. `/studio` is the embedded Sanity editor; it uses Sanity's own login and project membership. The seven document types are Projects, Achievements, IT Certifications, Testimonials, Entrepreneurship Ventures, Professional Experience, and Technical Skills.
 
-**Current setup:** Studio and server queries use the same configured project and `production` dataset. The published **Test Project** has type `project` and slug `test-project`. The user explicitly selected `SANITY_PROJECTS_SOURCE=migration` so `/projects` and its detail routes show the four preserved local projects plus published CMS projects. Other pages retain their existing `SANITY_CONTENT_SOURCE` behavior. No cloud records were created or changed by the fix. Website deployment remains Phase 14.
+**Local setup:** Studio and server queries use the same configured project and `production` dataset. The published **Test Project** has type `project` and slug `test-project`. Local `SANITY_PROJECTS_SOURCE=migration` shows the four preserved originals plus published CMS projects. Other pages retain their existing `SANITY_CONTENT_SOURCE` behavior. The deployed site currently differs, as documented below. No cloud records were created or changed during restoration preparation.
+
+## Four-project restoration review
+
+On 30 November 2026, anonymous requests to `https://minuka-dinsitha-portfolio.vercel.app/projects` returned 200 with only `/projects/test-project`. Test Project's detail returned 200; all four original detail paths below returned 404. The original data in `src/content/projects.ts`, approved PNGs and display components remain intact.
+
+The configured target is Sanity project **f013spwp**, dataset **production**. A read-only public inventory returned one published project: **Test Project**, slug `test-project`, document ID `2c8e67cd-d96c-4e44-9136-bddb62c12a40`. None of the four original slugs is currently published in this dataset. No read/write token is configured locally, so drafts and release versions have **not** been ruled out.
+
+The failure is premature CMS-only selection before the four originals are published. The previous provider defaulted to `sanity` when Sanity configuration existed and `SANITY_PROJECTS_SOURCE` was absent. Local `.env.local` explicitly selects `migration`, explaining why local and deployed output differ. The effective Vercel environment and deployed commit were not accessible: an absent variable, explicit `sanity` override or older deployed code can produce the observed result. Caching cannot create missing CMS records.
+
+The repaired default is `migration` when configured, otherwise `local`. Explicit `local`, `migration` and `sanity` remain supported. A deployed explicit `sanity` value must be changed to `migration` for the temporary bridge and redeployed with approval. The default change cannot override an explicit value or alter an existing deployment. Once the import is published and verified, explicit `sanity` makes future CMS edits/unpublishing authoritative without resurrecting local records. No runtime import or automatic source cutover is introduced.
+
+### Proposed production changes after approval
+
+| Original project | Preserved slug | Preview action |
+| --- | --- | --- |
+| Hotel Booking Cancellation Prediction Using Machine Learning | `hotel-booking-cancellation-prediction` | Create missing draft, 2026, Academic Group Project |
+| Stock Master — Inventory Management Module | `stock-master-inventory-management` | Create missing draft, 2026, Academic Group Project |
+| Pandamalk — Home Visit Tutor Platform | `pandamalk-home-visit-tutor-platform` | Create missing draft, 2026, ongoing Personal Project |
+| Real Estate Agent Finder and Appointment Booking System | `real-estate-agent-finder` | Create missing draft, 2025, Academic Group Project |
+
+Provisional total: **4 project drafts, 0 updates, 0 deletions, 0 publications**, plus upload/reuse of **3 unique hotel evidence PNGs**. Thumbnail and gallery share the existing comparison figure. Preserve all verified descriptions, ordered technologies, results/context, case-study fields, image dimensions/alt/captions, original GitHub links, featured order and optional About presentation. Pandamalk keeps an empty technology list and no GitHub/demo URL; no placeholder screenshots are uploaded. There are no locales, rich-text conversions, new relationships, redirects or schema changes. Existing image references use the established `portfolioImage` schema.
+
+Test Project and all matching CMS records are preserved. If a canonical draft/published pair already matches a stable slug, preserve it rather than create or overwrite a copy. Changed slugs with the same legacy identity, duplicate canonical identities, release versions and reserved-ID collisions stop the import for reconciliation. The importer reuses the established `drafts.portfolio-project-*` identities so it cannot create a second set of the original import records.
+
+This is a **projects-only** operation. Do not use the older `cms:seed -- --write` for this repair: it also imports 50 skill records and is outside this task's scope.
+
+### Read-only preview now
+
+```powershell
+npm.cmd run cms:projects:plan
+```
+
+This reads the configured target and writes only ignored local snapshots under `node_modules/.cache/project-restoration/`: `source-projects.json` contains the full proposed payloads, `inventory.json` the projected existing identities, and `plan.json` the actions and target. No credentials are logged. With no token it labels draft/release visibility incomplete; it does not treat public absence as proof that no draft exists. A temporary Viewer token with full project read permissions or the approved Editor token allows raw authenticated inventory.
+
+### Import only after explicit approval
+
+1. Pause concurrent project editing/imports. Privately configure a temporary **Editor** `SANITY_API_WRITE_TOKEN` in local `.env.local`; never paste it into chat, commit it or put it in Vercel.
+2. Rerun `npm.cmd run cms:projects:plan` with authenticated raw access. Review draft/release records and any changed actions. If it differs from the approved four-draft plan, stop for review. Export a backup through Sanity's authenticated tooling before production work; keep it private and outside Git.
+3. After approval of that plan, run the explicitly guarded import:
+
+```powershell
+npm.cmd run cms:projects:import -- --write --confirm-project f013spwp --confirm-dataset production
+```
+
+The import requires the write flag, exact target confirmation and an Editor token. It repeats authenticated preflight, validates every approved PNG's dimensions before upload, uploads only needed assets, rechecks candidate identities and creates missing drafts in one create-only transaction. It never patches, replaces, deletes, publishes or seeds skills. Existing target IDs cause a transaction failure rather than an overwrite. A concurrent same-slug create under another ID cannot be made globally unique by a GROQ preflight; the editing pause and final inventory review are required. Asset uploads are outside the document transaction and may remain unused if the later transaction fails; do not auto-delete them.
+
+4. Review all four drafts in Studio and explicitly approve publication. If an existing matching draft was preserved, review that draft instead of making another one. Publication was **not** performed during preparation.
+5. Run the projects-only published verification:
+
+```powershell
+npm.cmd run cms:projects:verify
+```
+
+It rejects missing originals, raw duplicate slugs and changed titles/descriptions/types/years/technologies/GitHub links/case-study facts or image metadata. It does not require importing IT/About skills. Intended editorial differences require review before cutover rather than automatic overwriting.
+
+6. Separately approve setting **only** `SANITY_PROJECTS_SOURCE=sanity` and a redeployment. Keep `SANITY_CONTENT_SOURCE=local`, preserving homepage, About, IT and other page content. Review all four exact detail paths, the gallery, asset loading and Test Project. Verify future approved CMS edits and unpublishing after cache refresh. Revoke the temporary write token when finished.
+
+Preparation changes are the Projects source policy, isolated migration commands/planner, package scripts, regression tests, environment comments and this runbook/scope documentation. No schema/query, page markup, card, stylesheet, font, navigation, portrait, animation, original local project or image changed. Lint, route type generation, incremental/non-incremental TypeScript, production build and 37 tests passed. The local production fidelity check at `http://localhost:3200` passed: five unique gallery cards, HTTP 200 for all four originals, preserved titles/descriptions/types/years/ordered technologies/case-study facts/GitHub links/image alt text, and unknown-slug 404. The deployed release remains unchanged until approved deployment.
+
+The first local unknown-slug check returned 500 because the sandbox blocked the server's runtime Sanity request with EACCES. Restarting the same build with approved network access produced the expected 404 without code changes. Some tsx launches also needed approved retries after sandbox `uv_os_get_passwd`/ENOMEM startup failures. These are recorded as environment failures, not passing assertions.
+
+The existing production smoke script also passed against port 3200: eight public pages, all five project details, internal links/fragments, private/env and missing-slug 404s, metadata/security headers and unsigned-webhook rejection. Reports remain ignored under `node_modules/.cache/phase13-qa/`; restoration source/inventory/route snapshots are under `node_modules/.cache/project-restoration/`. This data-layer repair does not complete the separate outstanding six-width browser/motion review.
 
 ## Projects data source and the missing published project fix
 
@@ -12,7 +74,7 @@ The original issue was an unset `SANITY_CONTENT_SOURCE`: the shared provider def
 
 - `SANITY_PROJECTS_SOURCE=migration`: explicitly selected by the user. Show the four originals plus published CMS records, one card per slug. A matching published CMS record takes precedence. The local arrays and original GitHub links remain intact. This is not an API-error fallback: failed requests propagate instead of masquerading as an empty CMS.
 - `SANITY_PROJECTS_SOURCE=sanity`: after migration verification, show only published CMS records. Unpublishing/removing any project is then authoritative; local records are never restored.
-- `SANITY_PROJECTS_SOURCE=local`: deliberate local-only rollback. With no override, configured Studio environments default to Sanity, and unconfigured checkouts default to local content.
+- `SANITY_PROJECTS_SOURCE=local`: deliberate local-only rollback. With no override, configured environments now default to migration, and unconfigured checkouts default to local content.
 
 During **migration** the four originals are still local content. Unpublishing a CMS version of an original slug reveals the retained local original; unpublishing a CMS-only project removes it. Complete and verify migration, then choose **sanity** to manage removal of all projects exclusively in Studio. No records are automatically imported by the gallery.
 
