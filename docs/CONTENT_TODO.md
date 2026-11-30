@@ -1,5 +1,13 @@
 # Content checklist
 
+## Phase 12 animation and responsive polish
+
+- [x] Audit existing HeroEntrance, AnimatedReveal, presets and TutorHoverCard. Preserve hero composition, assets and entrance timings.
+- [x] Reuse one-shot reveals with shorter phone travel/timing and skip controls already reached by keyboard focus. Add missing About/IT/certification headings and homepage featured-project reveals.
+- [x] Keep hover lifts restrained and touch-aware; add project/certification focus feedback and align credential links. Preserve existing navigation interactions and reduced-motion fallbacks.
+- [ ] Complete a live visual/overflow/animation review of every public route at 1920, 1440, 1024, 768, 390 and 320px. The native browser review was interrupted; source/HTTP/SSR checks must not be described as a completed browser sweep.
+- [ ] Measure browser layout shifts, verify rapid scroll/focus, dynamic reduced-motion preference changes and mobile menu interaction in the final viewport sweep. No content entries or results may be invented to populate empty collections.
+
 ## Phase 11 Contact
 
 - [x] Use the approved heading, introduction and six exact contact destinations: Email, WhatsApp, LinkedIn, GitHub, Instagram and Facebook.

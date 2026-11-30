@@ -12,7 +12,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       <blockquote><p>{testimonial.testimonial}</p></blockquote>
       <figcaption className="testimonial-attribution">
         {testimonial.image && testimonial.imagePublicationConsent === "granted" && (
-          <Image src={testimonial.image.src} alt={testimonial.image.alt} width={testimonial.image.width} height={testimonial.image.height} sizes="48px" unoptimized={testimonial.image.src.startsWith("https://")} className="testimonial-image" />
+          <Image src={testimonial.image.src} alt={testimonial.image.alt} width={testimonial.image.width} height={testimonial.image.height} sizes="48px" className="testimonial-image" />
         )}
         <div>
           <p className="testimonial-name">{testimonial.name}</p>

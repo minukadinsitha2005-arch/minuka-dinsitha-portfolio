@@ -13,10 +13,10 @@ type TechnicalCertificationsProps = {
 export function TechnicalCertifications({ certifications, heading, emptyMessage, id = "it-certifications", sectionNumber = "05" }: TechnicalCertificationsProps) {
   return (
     <section aria-labelledby={id} className="it-section">
-      <div className="it-section-heading it-heading-space">
+      <AnimatedReveal className="it-section-heading it-heading-space" distance={10}>
         <p className="it-eyebrow"><span aria-hidden="true">{sectionNumber} /</span>IT Certifications</p>
         <h2 id={id}>{heading}</h2>
-      </div>
+      </AnimatedReveal>
       {certifications.length > 0 ? (
         <div className="it-qualification-grid">
           {certifications.map((certification, index) => (
@@ -25,7 +25,7 @@ export function TechnicalCertifications({ certifications, heading, emptyMessage,
             </AnimatedReveal>
           ))}
         </div>
-      ) : <p className="it-qualification-note">{emptyMessage}</p>}
+      ) : <AnimatedReveal distance={10}><p className="it-qualification-note">{emptyMessage}</p></AnimatedReveal>}
     </section>
   );
 }

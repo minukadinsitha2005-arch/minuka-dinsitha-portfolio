@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anybody } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { getSiteUrl, siteDescription } from "@/lib/seo";
 import "./globals.css";
 
 const anybody = Anybody({
@@ -10,12 +11,16 @@ const anybody = Anybody({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
   title: {
     default: "Minuka Dinsitha — Personal Portfolio",
     template: "%s — Minuka Dinsitha",
   },
-  description: "Minuka Dinsitha — Cybersecurity undergraduate, developer, mathematics tutor, and aspiring entrepreneur based in Ganemulla, Sri Lanka.",
+  description: siteDescription,
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  robots: siteUrl ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

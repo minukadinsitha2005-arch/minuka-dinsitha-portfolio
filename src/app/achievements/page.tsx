@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AnimatedReveal } from "@/components/motion/animated-reveal";
 import { AchievementGallery } from "@/components/sections/content-collections";
@@ -8,10 +8,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { achievementCategories } from "@/content/achievements";
 import { getPortfolioContent } from "@/lib/content/portfolio";
 
-export const metadata: Metadata = {
-  title: "Achievements",
-  description: "Verified academic, technical, teaching and personal achievements shared by Minuka Dinsitha.",
-};
+export const metadata = createPageMetadata("Achievements", "Verified academic, technical, teaching and personal achievements shared by Minuka Dinsitha.", "/achievements");
 
 export default async function AchievementsPage() {
   const { achievements } = await getPortfolioContent();

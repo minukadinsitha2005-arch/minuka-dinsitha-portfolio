@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { ContactCard } from "@/components/contact/contact-card";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -7,10 +7,7 @@ import { ContentContainer } from "@/components/ui/content-container";
 import { contact } from "@/content/contact";
 import "./contact.css";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Connect with Minuka Dinsitha about technology, cybersecurity, AI development, professional opportunities, or English Medium Mathematics classes.",
-};
+export const metadata = createPageMetadata("Contact", "Connect with Minuka Dinsitha about technology, cybersecurity, AI development, professional opportunities, or English Medium Mathematics classes.", "/contact");
 
 export default function ContactPage() {
   const mathematicsHref = `${contact.mathematics.href}?text=${encodeURIComponent(contact.mathematics.message)}`;

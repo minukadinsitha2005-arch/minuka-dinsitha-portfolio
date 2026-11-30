@@ -11,7 +11,7 @@ export function ProjectGallery({ images }: { images?: readonly ContentImage[] })
         {images.map((image, index) => (
           <AnimatedReveal key={image.src} delay={(index % 2) * 0.06} distance={12}>
             <figure>
-              <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 70vw, 90vw" unoptimized={image.src.startsWith("https://")} className="project-gallery-image" />
+              <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 70vw, 90vw" className="project-gallery-image" />
               {image.caption && <figcaption>{image.caption}</figcaption>}
             </figure>
           </AnimatedReveal>

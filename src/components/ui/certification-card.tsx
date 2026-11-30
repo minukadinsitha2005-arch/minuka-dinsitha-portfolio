@@ -18,7 +18,6 @@ export function CertificationCard({ certification }: { certification: TechnicalC
           width={certification.image.width}
           height={certification.image.height}
           sizes="(min-width: 1440px) 360px, (min-width: 1024px) 27vw, (min-width: 640px) 40vw, 85vw"
-          unoptimized={certification.image.src.startsWith("https://")}
           className="certification-image"
         />
       )}

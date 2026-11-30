@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import { AnimatedReveal } from "@/components/motion/animated-reveal";
 import { ContentContainer } from "@/components/ui/content-container";
 import { ProjectGrid } from "@/components/sections/project-grid";
 import { getProjects } from "@/lib/content/projects";
 import "./projects.css";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "The project collection of Minuka Dinsitha, Cybersecurity undergraduate and developer.",
-};
+export const metadata = createPageMetadata("Projects", "The project collection of Minuka Dinsitha, Cybersecurity undergraduate and developer.", "/projects");
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

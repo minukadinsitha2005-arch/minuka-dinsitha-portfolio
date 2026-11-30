@@ -49,7 +49,7 @@ export default function DesignSystemPage() {
 
       <section aria-labelledby="type-title" className="mt-section border-t border-line pt-10">
         <SectionHeading id="type-title" size="medium" eyebrow="02 / Typography" title="Words with presence." />
-        <p className="mt-5 max-w-xl text-body text-muted-strong">Anybody for headings and body text. Parisienne is reserved for the personal name in the homepage hero. All pages use the light editorial palette.</p>
+        <p className="mt-5 max-w-xl text-body text-muted-strong">Anybody for headings and body text, including the homepage name. Allura is reserved for the navbar signature. All pages use the light editorial palette.</p>
         <div className="mt-10 space-y-10">
           <div><p className="eyebrow mb-4 text-muted-strong">Display</p><p className="font-sans text-display font-bold">Be curious.</p></div>
           <div><p className="eyebrow mb-4 text-muted-strong">Heading XL</p><p className="font-sans text-heading-xl font-bold">Think clearly.</p></div>

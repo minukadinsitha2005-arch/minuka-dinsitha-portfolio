@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, BrainCircuit, ChartColumn, Code2, Database, GitBranch, GraduationCap, Layers, Lightbulb, Monitor, Server, ShieldCheck } from "lucide-react";
 import { AnimatedReveal } from "@/components/motion/animated-reveal";
@@ -9,10 +9,7 @@ import { careerDownloads, itIndustry } from "@/content/it";
 import { getPortfolioContent } from "@/lib/content/portfolio";
 import "./it.css";
 
-export const metadata: Metadata = {
-  title: "IT Industry",
-  description: "Explore Minuka Dinsitha's Cybersecurity studies, software development skills, academic and personal projects, and technology career interests.",
-};
+export const metadata = createPageMetadata("IT Industry", "Explore Minuka Dinsitha's Cybersecurity studies, software development skills, academic and personal projects, and technology career interests.", "/it");
 
 const skillIcons = [Code2, Layers, Server, Database, GitBranch, ChartColumn, Monitor];
 const interestIcons = [ShieldCheck, BrainCircuit, Lightbulb];
@@ -52,20 +49,20 @@ export default async function ItPage() {
         </section>
 
         <section aria-labelledby="it-introduction" className="it-section it-split">
-          <div className="it-section-heading">
+          <AnimatedReveal className="it-section-heading" distance={10}>
             <p className="it-eyebrow"><span aria-hidden="true">01</span>Professional introduction</p>
             <h2 id="it-introduction">{itIndustry.introduction.heading}</h2>
-          </div>
+          </AnimatedReveal>
           <AnimatedReveal distance={14} className="it-introduction-copy">
             {itIndustry.introduction.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </AnimatedReveal>
         </section>
 
         <section aria-labelledby="it-skills" className="it-section">
-          <div className="it-section-heading it-heading-space">
+          <AnimatedReveal className="it-section-heading it-heading-space" distance={10}>
             <p className="it-eyebrow"><span aria-hidden="true">02</span>Technical skills</p>
             <h2 id="it-skills">Tools for the work.</h2>
-          </div>
+          </AnimatedReveal>
           <div className="it-skill-grid">
             {itSkillGroups.map((group, index) => {
               const Icon = skillIcons[index] ?? Code2;
@@ -108,10 +105,10 @@ export default async function ItPage() {
         </section>
 
         <section aria-labelledby="it-journey" className="it-section it-split">
-          <div className="it-section-heading">
+          <AnimatedReveal className="it-section-heading" distance={10}>
             <p className="it-eyebrow"><span aria-hidden="true">04</span>Professional journey</p>
             <h2 id="it-journey">{itIndustry.journey.heading}</h2>
-          </div>
+          </AnimatedReveal>
           <div className="it-journey-list">
             <AnimatedReveal distance={14}>
               <article className="it-study-card">
@@ -145,10 +142,10 @@ export default async function ItPage() {
         />
 
         <section aria-labelledby="it-interests" className="it-section">
-          <div className="it-section-heading it-heading-space">
+          <AnimatedReveal className="it-section-heading it-heading-space" distance={10}>
             <p className="it-eyebrow"><span aria-hidden="true">06</span>Career interests</p>
             <h2 id="it-interests">Where I want to grow.</h2>
-          </div>
+          </AnimatedReveal>
           <div className="it-interest-grid">
             {itIndustry.careerInterests.map((interest, index) => {
               const Icon = interestIcons[index] ?? Lightbulb;

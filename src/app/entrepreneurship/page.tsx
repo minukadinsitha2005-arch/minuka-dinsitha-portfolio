@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AnimatedReveal } from "@/components/motion/animated-reveal";
 import { VentureGallery } from "@/components/sections/content-collections";
@@ -7,10 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { entrepreneurship } from "@/content/ventures";
 import { getPortfolioContent } from "@/lib/content/portfolio";
 
-export const metadata: Metadata = {
-  title: "Entrepreneurship",
-  description: "Exploring entrepreneurship, technology, and opportunities to build meaningful solutions — Minuka Dinsitha.",
-};
+export const metadata = createPageMetadata("Entrepreneurship", "Exploring entrepreneurship, technology, and opportunities to build meaningful solutions — Minuka Dinsitha.", "/entrepreneurship");
 
 export default async function EntrepreneurshipPage() {
   const { ventures } = await getPortfolioContent();

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import { ArrowUpRight, Code2, GraduationCap } from "lucide-react";
 import { AnimatedReveal } from "@/components/motion/animated-reveal";
 import { ContentContainer } from "@/components/ui/content-container";
@@ -7,10 +7,7 @@ import { getPortfolioContent } from "@/lib/content/portfolio";
 import { profile } from "@/content/profile";
 import "./about.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Beyond the code: meet Minuka Dinsitha, a Cybersecurity undergraduate at SLIIT with interests in technology, education, and entrepreneurship.",
-};
+export const metadata = createPageMetadata("About", "Beyond the code: meet Minuka Dinsitha, a Cybersecurity undergraduate at SLIIT with interests in technology, education, and entrepreneurship.", "/about");
 
 export default async function AboutPage() {
   const { aboutProjects, skills } = await getPortfolioContent();
@@ -39,11 +36,11 @@ export default async function AboutPage() {
 
         <section aria-labelledby="about-education" className="about-section">
           <div className="about-section-grid">
-            <div className="about-section-heading">
+            <AnimatedReveal className="about-section-heading" distance={10}>
               <p className="about-eyebrow"><span aria-hidden="true">01</span>Education</p>
               <h2 id="about-education">Learning.<br />Always.</h2>
               <GraduationCap aria-hidden="true" size={32} strokeWidth={1.25} className="about-section-icon" />
-            </div>
+            </AnimatedReveal>
             <ol className="about-timeline" aria-label="Education, most recent first">
               {about.education.map((entry, index) => (
                 <li key={entry.id} className="about-timeline-item">
@@ -75,13 +72,13 @@ export default async function AboutPage() {
         </section>
 
         <section aria-labelledby="about-skills" className="about-section">
-          <div className="about-section-top">
+          <AnimatedReveal className="about-section-top" distance={10}>
             <div className="about-section-heading">
               <p className="about-eyebrow"><span aria-hidden="true">02</span>Skills</p>
               <h2 id="about-skills">What I bring.</h2>
             </div>
             <span aria-hidden="true" className="about-outline-circle"><ArrowUpRight size={25} strokeWidth={1.25} /></span>
-          </div>
+          </AnimatedReveal>
           <div className="about-skills-grid">
             <AnimatedReveal distance={14} className="about-skill-reveal">
               <div className="about-skill-card">
@@ -111,13 +108,13 @@ export default async function AboutPage() {
         </section>
 
         <section aria-labelledby="about-certifications" className="about-section">
-          <div className="about-section-top">
+          <AnimatedReveal className="about-section-top" distance={10}>
             <div className="about-section-heading">
               <p className="about-eyebrow"><span aria-hidden="true">03</span>Certifications</p>
               <h2 id="about-certifications">Beyond technology.</h2>
             </div>
             <p className="about-provider">{about.qualificationProvider}<br /><span>English qualifications</span></p>
-          </div>
+          </AnimatedReveal>
           <ul className="about-certification-grid">
             {about.qualifications.map((qualification, index) => (
               <li key={qualification}>
@@ -135,12 +132,12 @@ export default async function AboutPage() {
         </section>
 
         <section aria-labelledby="about-projects" className="about-section">
-          <div className="about-section-top">
+          <AnimatedReveal className="about-section-top" distance={10}>
             <div className="about-section-heading">
               <p className="about-eyebrow"><span aria-hidden="true">04</span>Academic & personal projects</p>
               <h2 id="about-projects">Learning by building.</h2>
             </div>
-          </div>
+          </AnimatedReveal>
           <div className="about-project-grid">
             {aboutProjects.map((project, index) => (
               <AnimatedReveal key={project.id} delay={index * 0.06} distance={14}>
@@ -166,10 +163,10 @@ export default async function AboutPage() {
 
         <section aria-labelledby="about-experience" className="about-section">
           <div className="about-section-grid">
-            <div className="about-section-heading">
+            <AnimatedReveal className="about-section-heading" distance={10}>
               <p className="about-eyebrow"><span aria-hidden="true">05</span>Experience</p>
               <h2 id="about-experience">Sharing knowledge.</h2>
-            </div>
+            </AnimatedReveal>
             <AnimatedReveal distance={14}>
               <article className="about-experience-card" aria-labelledby="about-tutor-role">
                 <p className="about-project-meta">{tutoringExperience.format}<span>{tutoringExperience.period}</span></p>

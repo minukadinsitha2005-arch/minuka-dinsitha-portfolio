@@ -8,7 +8,7 @@ import "./collection-card.css";
 export function AchievementCard({ achievement }: { achievement: Achievement }) {
   return (
     <article id={`achievement-${achievement.slug}`} className="collection-card achievement-card" aria-labelledby={`achievement-title-${achievement.id}`}>
-      {achievement.image && <Image src={achievement.image.src} alt={achievement.image.alt} width={achievement.image.width} height={achievement.image.height} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 90vw" unoptimized={achievement.image.src.startsWith("https://")} className="collection-card-image" />}
+      {achievement.image && <Image src={achievement.image.src} alt={achievement.image.alt} width={achievement.image.width} height={achievement.image.height} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 90vw" className="collection-card-image" />}
       <div className="collection-card-meta">
         <Badge tone="soft">{achievement.category}</Badge>
         {achievement.featured && <span>Featured</span>}

@@ -1,5 +1,6 @@
 .project-card { min-width: 0; height: 100%; }
 .project-card .project-card-surface { display: flex; height: 100%; flex-direction: column; gap: 1.25rem; transition: border-color 220ms ease, transform 220ms var(--ease-editorial); }
+.project-card:focus-within .project-card-surface { border-color: var(--accent-strong); }
 .project-card .homepage-project-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .project-card .project-card-year, .project-card .project-card-type { color: var(--muted-strong); font-size: 0.75rem; line-height: 1.7; }
 .project-card .project-card-type { margin-bottom: -0.5rem; }

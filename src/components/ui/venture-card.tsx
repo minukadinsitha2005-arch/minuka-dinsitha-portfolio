@@ -12,7 +12,7 @@ export function VentureCard({ venture }: { venture: EntrepreneurshipInitiative }
       {Boolean(venture.images?.length) && (
         <div className="venture-images">
           {venture.images?.map((image) => (
-            <Image key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 90vw" unoptimized={image.src.startsWith("https://")} className="collection-card-image" />
+            <Image key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 90vw" className="collection-card-image" />
           ))}
         </div>
       )}

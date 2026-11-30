@@ -12,7 +12,7 @@ type AnimatedRevealProps = {
 };
 
 /** Content is visible in server HTML and remains visible without JavaScript. */
-export function AnimatedReveal({ children, className, delay = 0, distance = 20 }: AnimatedRevealProps) {
+export function AnimatedReveal({ children, className, delay = 0, distance = 12 }: AnimatedRevealProps) {
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const inView = useInView(scope, { once: true, amount: "some" });
   const reducedMotion = useReducedMotion();
@@ -24,9 +24,14 @@ export function AnimatedReveal({ children, className, delay = 0, distance = 20 }
 
     const element = scope.current;
     revealed.current = true;
-    const animation = animate(element, revealKeyframes(distance), {
+    // Never move a control after keyboard navigation has already reached it.
+    if (element.contains(document.activeElement)) return;
+    const compact = window.matchMedia("(max-width: 39.99rem)").matches;
+    const travel = Math.max(0, Math.min(distance, compact ? 10 : 16));
+    const animation = animate(element, revealKeyframes(travel), {
       ...revealTiming,
-      delay: Math.max(0, Math.min(delay, 0.5)),
+      duration: compact ? 0.45 : 0.55,
+      delay: Math.max(0, Math.min(delay, compact ? 0.12 : 0.24)),
     });
     animationRef.current = animation;
 

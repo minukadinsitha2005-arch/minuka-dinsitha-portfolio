@@ -175,6 +175,11 @@
   .mobile-menu[open] .menu-icon::after { transform: translateY(-2.5px) rotate(-45deg); }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .editorial-button:hover:not(:disabled) { transform: translateY(-2px); }
+  .editorial-button:active:not(:disabled) { transform: none; }
+}
+
 @media (max-width: 63.99rem) {
   :root { --header-height: 5rem; }
   .navbar-inner { gap: 0.5rem; }
@@ -194,5 +199,5 @@
     transition-duration: 0.01ms !important;
   }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .editorial-button svg { transform: none !important; }
+  .editorial-button, .editorial-button svg { transform: none !important; }
 }

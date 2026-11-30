@@ -37,7 +37,7 @@
   .career-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 1.5rem; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .career-link:hover .career-card { transform: translateY(-4px); border-color: var(--color-accent-strong); background: var(--color-elevated); box-shadow: var(--card-shadow); }
+  .career-link:hover .career-card { transform: translateY(-3px); border-color: var(--color-accent-strong); background: var(--color-elevated); box-shadow: var(--card-shadow); }
   .career-link:hover .career-arrow svg { transform: translate(2px, -2px); }
 }
 .career-link:focus-visible .career-card { border-color: var(--color-accent-strong); background: var(--color-elevated); }

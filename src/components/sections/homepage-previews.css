@@ -130,6 +130,8 @@
   border-block: 1px solid var(--color-line);
 }
 
+.homepage-project-grid > [data-reveal] { min-width: 0; height: 100%; }
+
 .homepage-education-entry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ProjectDetails } from "@/components/sections/project-details";
 import { getProjectBySlug, getProjects } from "@/lib/content/projects";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
-  return { title: project.seo?.title ?? project.title, description: project.seo?.description ?? project.description };
+  return createPageMetadata(project.seo?.title ?? project.title, project.seo?.description ?? project.description, `/projects/${project.slug}`);
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

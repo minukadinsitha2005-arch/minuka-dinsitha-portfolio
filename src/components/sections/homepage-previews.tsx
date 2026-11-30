@@ -43,7 +43,7 @@ export async function FeaturedProjectsPreview() {
         </div>
         {featuredProjects.length > 0 ? (
           <div className="homepage-project-grid">
-            {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
+            {featuredProjects.map((project, index) => <AnimatedReveal key={project.id} distance={12} delay={index * 0.06}><ProjectCard project={project} /></AnimatedReveal>)}
           </div>
         ) : (
           <div className="homepage-project-empty">

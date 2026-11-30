@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import { BookOpen, Check, Clock3, GraduationCap, Monitor, UserRound, UsersRound } from "lucide-react";
 import { AnimatedReveal } from "@/components/motion/animated-reveal";
 import { TutorHoverCard } from "@/components/motion/tutor-hover-card";
@@ -9,10 +9,7 @@ import { getPortfolioContent } from "@/lib/content/portfolio";
 import { tutor } from "@/content/tutor";
 import "./tutor.css";
 
-export const metadata: Metadata = {
-  title: "Mathematics Tutor",
-  description: "English Medium Mathematics with Minuka Dinsitha for Grades 6–11 (O/L). Two years of teaching experience, with online, physical, individual and group classes.",
-};
+export const metadata = createPageMetadata("Mathematics Tutor", "English Medium Mathematics with Minuka Dinsitha for Grades 6–11 (O/L). Two years of teaching experience, with online, physical, individual and group classes.", "/tutor");
 
 const classIcons = { online: Monitor, physical: BookOpen, individual: UserRound, group: UsersRound };
 const highlightIcons = [Clock3, GraduationCap, Monitor, UsersRound];
