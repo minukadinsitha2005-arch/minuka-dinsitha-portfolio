@@ -1,11 +1,25 @@
 # Content checklist
 
+## Phase 14 deployment requirements
+
+- [x] Run the local public-visitor review: production build, lint, route types, non-incremental TypeScript, 29 regression tests, anonymous route checks, anonymous published Sanity read, representative Chrome Incognito layouts, Studio login gate on the existing development origin, and external Contact destination checks. Evidence and limits: `DEPLOYMENT.md#public-visitor-review-on-30-november-2026`.
+- [ ] Resolve the published Test Project (`test-project`, description `test`) before recruiter launch: approve its public presence, replace with approved content, or explicitly unpublish it in Studio. No CMS mutation was performed by the review.
+- [ ] Verify the actual stable production URL and Vercel Deployment Protection in Incognito. No hosted URL was supplied for this review; localhost success does not verify Vercel.
+- [ ] Triage the fresh dependency audit's 14 moderate findings (0 high/critical), and finish LinkedIn ownership and configured email-compose checks. Details are in `DEPLOYMENT.md`; no package changes or messages were sent.
+
+- [ ] Approve and commit the reviewed deployment-preparation changes, then explicitly approve a GitHub push. Existing remote: `minukadinsitha2005-arch/minuka-dinsitha-portfolio`; do not create a replacement repository.
+- [ ] Configure Vercel with the real Sanity project/dataset, `SANITY_CONTENT_SOURCE=local`, `SANITY_PROJECTS_SOURCE=migration`, and Node 24. Supply a Viewer token only for a private dataset; never deploy the migration write token.
+- [ ] Confirm the assigned production HTTPS origin, set Production `SITE_URL`, and rebuild/redeploy before enabling indexing. Leave Preview `SITE_URL` unset.
+- [ ] Add exact approved Studio origins to Sanity CORS with credentials. Optionally configure the signed production webhook and matching secret; verify delivery separately.
+- [ ] Perform the production route/image/metadata/Contact/CMS checks in `DEPLOYMENT.md`, complete the six-width browser sweep below, and finish factual/consent review. No deployment or cloud mutation has been performed during preparation.
+
 ## Phase 12 animation and responsive polish
 
 - [x] Audit existing HeroEntrance, AnimatedReveal, presets and TutorHoverCard. Preserve hero composition, assets and entrance timings.
 - [x] Reuse one-shot reveals with shorter phone travel/timing and skip controls already reached by keyboard focus. Add missing About/IT/certification headings and homepage featured-project reveals.
 - [x] Keep hover lifts restrained and touch-aware; add project/certification focus feedback and align credential links. Preserve existing navigation interactions and reduced-motion fallbacks.
 - [ ] Complete a live visual/overflow/animation review of every public route at 1920, 1440, 1024, 768, 390 and 320px. The native browser review was interrupted; source/HTTP/SSR checks must not be described as a completed browser sweep.
+- The 30 November visitor review added representative opening-section checks for all eight public pages at 1440/320px, plus selected 390px menu/project/hero and narrow Contact form views. These do not complete the full-page six-width review or layout-shift/reduced-motion measurements.
 - [ ] Measure browser layout shifts, verify rapid scroll/focus, dynamic reduced-motion preference changes and mobile menu interaction in the final viewport sweep. No content entries or results may be invented to populate empty collections.
 
 ## Phase 11 Contact

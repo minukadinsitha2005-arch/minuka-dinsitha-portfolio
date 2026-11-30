@@ -1,5 +1,14 @@
 # Development plan
 
+## Phase 14. GitHub and Vercel preparation — current
+
+- The user explicitly authorizes preparation and documentation, superseding prior phase stops without authorizing a Git push or deployment.
+- Reuse the existing `main` branch and `origin`; never replace the repository or overwrite remote history. Review and preserve existing work.
+- Update README, environment guidance and `docs/DEPLOYMENT.md`; pin Node 24 to match the tested local runtime and Vercel. Preserve the existing Next.js server configuration, fonts, assets, published queries, dynamic project routes, Contact mailto behavior and source selections.
+- Verify ignored private files, tracked/history paths, production build, lint, generated route types, TypeScript and existing regression tests. Record actual results in the deployment guide; local checks do not prove a Vercel deployment succeeds.
+- Production still requires real environment values, a confirmed HTTPS origin, exact Sanity Studio CORS origins and post-deployment checks. Webhook setup is optional for timed refresh and required for signed on-demand invalidation. Complete the unfinished Phase 12 browser sweep separately.
+- Stop after preparation. No commit, push, remote change, cloud mutation, deployment, migration write or domain purchase is part of this task.
+
 ## Proposed folder structure
 
 Keep the existing `src` layout and one root layout. The tree below is a target structure, not a claim that these pages or integrations already exist. Create directories when their first real implementation is needed.
