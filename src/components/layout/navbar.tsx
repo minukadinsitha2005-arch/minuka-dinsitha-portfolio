@@ -1,6 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
-import signatureLogo from "../../../public/images/minuka-signature-logo.png";
 import { Suspense } from "react";
 import { ContentContainer } from "@/components/ui/content-container";
 import { MobileNavigation } from "@/components/layout/mobile-navigation";
@@ -25,16 +23,8 @@ export function Navbar() {
   return (
     <header data-hero-navigation="" className="site-navbar">
       <ContentContainer className="navbar-inner">
-        <Link href="/" aria-label={`${profile.name} — home`} className="navbar-signature">
-          <Image
-            src={signatureLogo}
-            alt="Minuka Dinsitha Signature Logo"
-            width={180}
-            height={40}
-            sizes="(max-width: 639px) 140px, (max-width: 1023px) 160px, 180px"
-            loading="eager"
-            className="navbar-signature-image"
-          />
+        <Link href="/" aria-label={`${profile.name} — home`} className="navbar-logo">
+          MD<span className="navbar-logo-period">.</span>
         </Link>
         <Suspense fallback={<NavigationFallback />}>
           <nav aria-label="Main navigation" className="desktop-navigation">

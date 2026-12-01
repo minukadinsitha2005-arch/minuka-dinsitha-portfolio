@@ -7,11 +7,12 @@
 
 .hero-composition {
   display: flex;
-  min-height: calc(100svh - var(--header-height));
+  /* The shared header token includes an extra half-rem of breathing room. */
+  min-height: calc(100svh - var(--header-height) + 0.5rem);
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-block: clamp(1rem, 2svh, 2rem) 1.5rem;
+  padding-block: clamp(0.5rem, 1svh, 0.75rem) clamp(0.75rem, 1.5svh, 1rem);
   text-align: center;
 }
 
@@ -27,11 +28,16 @@
 .hero-glow {
   position: absolute;
   z-index: 0;
-  inset-block: -5% -8%;
+  inset-block: 0;
   left: 50%;
-  width: min(90vw, 52rem);
+  width: 100%;
   translate: -50% 0;
-  background: radial-gradient(ellipse at 50% 60%, var(--portrait-glow), transparent 67%);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(234 245 255 / 60%) 0%,
+    rgb(240 248 255 / 35%) 40%,
+    rgb(247 251 255 / 0%) 72%
+  );
   pointer-events: none;
 }
 
@@ -46,7 +52,7 @@
 .hero-portrait-window {
   /* Remove transparent headroom only, retaining all nontransparent image bounds. */
   position: relative;
-  width: min(100%, clamp(16.8rem, min(36vw, 40.8svh), 27.6rem));
+  width: min(100%, clamp(20.496rem, min(43.92vw, 49.776svh), 33.672rem));
   aspect-ratio: 1 / 1.15;
   margin-inline: auto;
   overflow: hidden;
@@ -76,8 +82,8 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  margin-top: clamp(1rem, 2.2svh, 1.75rem);
-  padding: 0.12em 0.29em 0.14em;
+  margin-top: clamp(0.5rem, 1svh, 0.75rem);
+  padding: 0.04em 0.29em 0.06em;
   font-size: var(--hero-name-size);
   line-height: 1.05;
   overflow: clip;
@@ -117,7 +123,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem 1.75rem;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   color: var(--color-muted-strong);
   font-size: 0.75rem;
   font-weight: 500;
@@ -139,22 +145,38 @@
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
-  margin-top: clamp(1.5rem, 4svh, 3rem);
-  color: var(--color-muted-strong);
-  font-size: 0.75rem;
+  margin-top: clamp(0.75rem, 1.5svh, 1.25rem);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
   letter-spacing: 0.12em;
   text-underline-offset: 0.4em;
   transition: color 180ms ease;
 }
 
-.hero-scroll-link:hover { color: var(--color-ink); }
-.hero-scroll-link svg { transition: transform 180ms ease; }
-.hero-scroll-link:is(:hover, :focus-visible) svg { transform: translateY(2px); }
+.hero-scroll-link:is(:hover, :focus-visible) { text-decoration: underline; }
+.hero-scroll-link svg {
+  flex-shrink: 0;
+  color: var(--color-accent-strong);
+  animation: hero-scroll-arrow 3.2s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Preserve a navbar-sized offset for native and enhanced anchor navigation. */
+.home-hero + #career-paths {
+  scroll-margin-top: calc(var(--header-height) - 0.5rem);
+}
 
 @media (min-width: 64rem) {
   .hero-portrait-window {
-    width: min(100%, clamp(18.9rem, min(40.5vw, 45.9svh), 31.05rem));
+    width: min(100%, clamp(23.058rem, min(49.41vw, 55.998svh), 37.881rem));
   }
 }
 
@@ -184,5 +206,5 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  .hero-scroll-link svg { transform: none !important; }
+  .hero-scroll-link svg { animation: none; transform: none !important; }
 }
